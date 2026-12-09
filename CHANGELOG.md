@@ -2,6 +2,15 @@
 
 本项目遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 1.1.1+26.2
+
+- Metadata: the project page text and the in-mod description are now in English with plain formatting; the summary is a single sentence describing what the mod does
+- Metadata: project categories are Social only; the inaccurate Optimization tag has been removed
+- Icon: the project icon was redrawn from simple geometric shapes to replace the previous image-model-generated icon
+- Locale: `/chatblocker list` joins keywords with `, ` instead of a Chinese-only list separator, so English output reads correctly
+- Docs: the Modrinth description is tracked in `MODRINTH_DESCRIPTION.md` and used by the publish task
+- CI: the build workflow now runs on every branch instead of only `main` and `master`
+
 ## 1.1.0+26.2
 
 - 新增：语言文件支持（en_us / zh_cn），ModMenu 可显示对应翻译
