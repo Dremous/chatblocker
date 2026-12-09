@@ -8,14 +8,15 @@ It is useful on servers with a lot of trade spam, advertisements, or other repea
 
 - **Chat messages from other players** that contain one of your keywords. Matching is a plain substring check and ignores case, so `buy gold` also matches `BUY GOLD NOW`. A keyword hides the whole line, not only the matching word.
 - **Server-side system messages**, such as announcements and plugin broadcast messages, when they contain a keyword. Action bar text above the hotbar is not filtered.
-- **Your own messages are never hidden.** On an online-mode server the sender UUID is compared with your own. On an offline-mode server, where chat lines carry no sender information, the mod remembers the text you just sent and treats an identical echo received within 10 seconds as your own message. Set `exemptOwnEcho` to `false` if you prefer strict filtering.
+- **Your own messages are never hidden.** On an online-mode server the sender UUID is compared with your own, so another player repeating your sentence is still filtered. On an offline-mode server chat lines carry no sender information, so the mod remembers what you just sent and treats the matching echo as your own message for 10 seconds. Texts of three characters or fewer must match the end of the line; longer texts may match anywhere. Set `exemptOwnEcho` to `false` if you prefer strict filtering.
+- Commands that echo into chat (`/say`, `/me`, `/msg`, `/tell`, `/w`, `/r`) are recorded as well, so your own command output is not hidden from you.
 
 ## Requirements
 
 - Minecraft 1.21.1, Fabric Loader 0.16.0 or newer, Java 21
-- Fabric API 0.116.5+1.21.1 (required)
-- YetAnotherConfigLib 3.8.1 (required)
-- ModMenu 11.0.3 (optional, adds the config button)
+- Fabric API 0.116.5+1.21.1 or newer (required)
+- YetAnotherConfigLib 3.8.1 or newer (required)
+- ModMenu 11.0.3 or newer (optional, adds the config button)
 
 ## Commands
 
@@ -23,8 +24,10 @@ It is useful on servers with a lot of trade spam, advertisements, or other repea
 |---|---|
 | `/chatblocker add <keyword>` | Add a keyword; the config file is written immediately |
 | `/chatblocker remove <keyword>` | Remove a keyword (case-insensitive) |
-| `/chatblocker list` | List the current keywords |
+| `/chatblocker list` | List the current keywords and whether filtering is enabled |
 | `/chatblocker reload` | Read the config file again |
+
+Running `/chatblocker` on its own prints the usage line.
 
 ## Configuration
 
@@ -38,11 +41,11 @@ Keywords can also be edited from the ModMenu config screen. The file is `.minecr
 }
 ```
 
-If the file is missing or cannot be parsed, the mod keeps the settings already in memory and writes a warning to the log instead of crashing.
+Saving writes a temporary file next to the config and then replaces it, so an interrupted save cannot truncate the existing file. A keyword longer than 256 characters is ignored, and a missing or unparsable file leaves the settings already in memory untouched.
 
 ## Building
 
-The GitHub Actions workflow in `.github/workflows/build.yml` builds and tests the mod on every push. A local build with JDK 21 produces `build/libs/chatblocker-<version>.jar`:
+The GitHub Actions workflow in `.github/workflows/build.yml` builds and tests the mod on every push and pull request. A local build with JDK 21 produces `build/libs/chatblocker-<version>.jar`:
 
 ```sh
 ./gradlew build
