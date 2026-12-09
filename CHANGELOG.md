@@ -8,7 +8,6 @@
 - Metadata: project categories are Social only; the inaccurate Optimization tag has been removed
 - Icon: the project icon was redrawn from simple geometric shapes to replace the previous image-model-generated icon
 - Locale: `/chatblocker list` joins keywords with `, ` instead of a Chinese-only list separator, so English output reads correctly
-- Docs: the Modrinth description is tracked in `MODRINTH_DESCRIPTION.md` and used by the publish task
 - CI: the build workflow now runs on every branch instead of only `main` and `master`
 
 ## 1.1.0+26.2
