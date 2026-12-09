@@ -19,7 +19,7 @@ public class ChatBlockMod implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("ChatBlocker 启动中...");
+        LOGGER.info("ChatBlocker starting");
 
         // 配置文件位于 .minecraft/config/chatblocker.json
         ChatBlockConfig.INSTANCE.setFilePath(
@@ -32,6 +32,6 @@ public class ChatBlockMod implements ClientModInitializer {
         // 注册客户端命令
         ChatBlockCommand.register();
 
-        LOGGER.info("ChatBlocker 启动完成");
+        LOGGER.info("ChatBlocker initialized");
     }
 }

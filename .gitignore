@@ -21,8 +21,5 @@ logs/
 # 项目过程文档（不进入仓库）
 docs/
 
-# Modrinth 项目介绍（不进入仓库）
-MODRINTH_DESCRIPTION.md
-
 # 仓库指引（本地保留，不进入仓库）
 AGENTS.md

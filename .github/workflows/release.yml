@@ -1,6 +1,6 @@
 name: 自动发布
 
-# 推送 v* 标签时触发（如 v1.0.3），自动构建并发布到 Modrinth 与 CurseForge
+# 推送 v* 标签时触发（如 v1.0.3），自动构建并发布到 CurseForge 与 GitHub Release
 on:
   push:
     tags:
@@ -60,11 +60,6 @@ jobs:
           name: v${{ env.VERSION }}
           body: ${{ env.CHANGELOG_CONTENT }}
           files: build/libs/chatblocker-${{ env.VERSION }}.jar
-
-      - name: 发布到 Modrinth
-        run: ./gradlew modrinth -Pmod_version="${{ env.MOD_VERSION }}"
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
 
       - name: 发布到 CurseForge
         run: ./gradlew publishCurseForge -Pmod_version="${{ env.MOD_VERSION }}"
