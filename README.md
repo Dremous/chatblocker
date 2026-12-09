@@ -14,9 +14,9 @@ It is useful on servers with a lot of trade spam, advertisements, or other repea
 ## Requirements
 
 - Minecraft 26.3, Fabric Loader 0.20.1 or newer, Java 25
-- [Fabric API](https://modrinth.com/mod/fabric-api) 0.165.0+26.3 or newer (required)
-- [YetAnotherConfigLib](https://modrinth.com/mod/yacl) 3.9.7+26.3 or newer (required)
-- [ModMenu](https://modrinth.com/mod/modmenu) 21.0.0 or newer (optional, adds the config button)
+- Fabric API 0.165.0+26.3 or newer (required)
+- YetAnotherConfigLib 3.9.7+26.3 or newer (required)
+- ModMenu 21.0.0 or newer (optional, adds the config button)
 
 ## Commands
 

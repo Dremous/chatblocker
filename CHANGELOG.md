@@ -7,7 +7,6 @@
 - Metadata: the project page text and the in-mod description are now in English with plain formatting; the summary is a single sentence describing what the mod does
 - Metadata: project categories are Social only; the inaccurate Optimization tag has been removed
 - Icon: the project icon was redrawn from simple geometric shapes to replace the previous image-model-generated icon (unchanged behaviour, metadata release)
-- Docs: the Modrinth description is tracked in `MODRINTH_DESCRIPTION.md` and used by the publish task
 - Locale: startup and configuration log lines are now in English
 
 ## 1.1.1+26.3

@@ -1,6 +1,5 @@
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
-	id 'com.modrinth.minotaur' version "${minotaur_version}"
 	id 'net.darkhax.curseforgegradle' version "${curseforgegradle_version}"
 }
 
@@ -106,33 +105,7 @@ jar {
 	}
 }
 
-// ===== 发布任务（CI 自动发布到 Modrinth + CurseForge） =====
-// Modrinth 自动发布（Minotaur 插件，任务 modrinth）
-modrinth {
-	// Token 取自环境变量 MODRINTH_TOKEN（CI 中由 GitHub Secrets 注入）
-	token = System.getenv("MODRINTH_TOKEN")
-	projectId = project.modrinth_project_id
-	versionNumber = project.version
-	versionType = "release"
-	uploadFile = jar
-	gameVersions = publishGameVersions
-	loaders = ["fabric"]
-	// 更新日志由 CI 从 CHANGELOG.md 提取并注入环境变量
-	changelog = System.getenv("CHANGELOG_CONTENT") ?: "更新内容见 CHANGELOG.md"
-	// 注意：不要开启 failSilently——它会把 401、非法版本号等真实错误一起吞掉，
-	// 结果是 CI 全绿但 Modrinth 上没有该版本。版本重复时应让构建失败并人工判断。
-	// 项目描述从 MODRINTH_DESCRIPTION.md 同步（modrinthSyncBody 任务）。
-	// 该文件随仓库提供（含 CI），本地缺失时跳过配置
-	def descriptionFile = rootProject.file("MODRINTH_DESCRIPTION.md")
-	if (descriptionFile.exists()) {
-		syncBodyFrom = descriptionFile.text
-	}
-	dependencies {
-		required.project "fabric-api"
-		required.project "yacl"
-		optional.project "modmenu"
-	}
-}
+// ===== 发布任务（CI 自动发布到 CurseForge + GitHub Release） =====
 
 // CurseForge 自动发布（CurseForgeGradle 插件，任务 publishCurseForge）
 tasks.register("publishCurseForge", net.darkhax.curseforgegradle.TaskPublishCurseForge) {
