@@ -84,6 +84,12 @@ jobs:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           CHANGELOG_CONTENT: ${{ env.CHANGELOG_CONTENT }}
 
+      - name: 同步 Modrinth 项目简介
+        # 用仓库中的 MODRINTH_DESCRIPTION.md 覆盖项目页正文，保证页面文案与源码一致（英文、纯文本格式）
+        run: ./gradlew modrinthSyncBody
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+
       - name: 发布到 CurseForge
         run: ./gradlew publishCurseForge -Pmod_version="${{ env.MOD_VERSION }}"
         env:
