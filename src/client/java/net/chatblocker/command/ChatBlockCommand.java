@@ -76,7 +76,7 @@ public final class ChatBlockCommand {
             source.sendFeedback(Component.translatable("chatblocker.command.keyword_list_empty"));
         } else {
             source.sendFeedback(Component.translatable(
-                    "chatblocker.command.keyword_list", keywords.size(), String.join("、", keywords)));
+                    "chatblocker.command.keyword_list", keywords.size(), String.join(", ", keywords)));
         }
         return 1;
     }

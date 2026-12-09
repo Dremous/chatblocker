@@ -3,12 +3,12 @@
 	"id": "chatblocker",
 	"version": "${version}",
 	"name": "ChatBlocker",
-	"description": "Chat keyword filter: hides messages from others that contain blocked keywords on your client. Your own messages are unaffected. Also covers system messages (server announcements, etc.); offline server echo exemption via text matching (configurable).",
+	"description": "Client-side chat filter: hides messages from other players and server announcements that contain a keyword you configured. Your own messages and action bar text are never hidden.",
 	"authors": [
 		"Dremous"
 	],
 	"contact": {
-		"homepage": "https://modrinth.com/mod/chatblocker_",
+		"homepage": "https://github.com/Dremous/chatblocker",
 		"sources": "https://github.com/Dremous/chatblocker",
 		"issues": "https://github.com/Dremous/chatblocker/issues"
 	},
