@@ -2,6 +2,10 @@
 
 本项目遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 1.1.2+26.2
+
+- Build: the release workflow now only uploads to CurseForge and creates the GitHub Release
+
 ## 1.1.1+26.2
 
 - Metadata: the project page text and the in-mod description are now in English with plain formatting; the summary is a single sentence describing what the mod does
