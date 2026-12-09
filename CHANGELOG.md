@@ -2,6 +2,13 @@
 
 本项目遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 1.1.2+1.21.8
+
+- Docs: README and the in-mod description are now in English, with plain formatting
+- Icon: the project icon was redrawn from simple geometric shapes
+- Build: the release workflow now only uploads to CurseForge and creates the GitHub Release
+- Locale: startup and configuration log lines are now in English
+
 ## 1.1.0+1.21.8
 
 - 新增：语言文件支持（en_us / zh_cn），ModMenu 可显示对应翻译
