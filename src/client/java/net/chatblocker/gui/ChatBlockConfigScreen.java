@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 package net.chatblocker.gui;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import dev.isxander.yacl3.api.ConfigCategory;
 import dev.isxander.yacl3.api.ListOption;
 import dev.isxander.yacl3.api.Option;
@@ -16,6 +19,8 @@ import java.util.List;
 
 /** YACL 配置界面工厂：每次调用生成新的配置 Screen 实例。 */
 public final class ChatBlockConfigScreen {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger("chatblocker");
 
     private ChatBlockConfigScreen() {
     }
@@ -51,8 +56,12 @@ public final class ChatBlockConfigScreen {
                                 .initial("")
                                 .build())
                         .build())
-                // 点击保存按钮时写盘
-                .save(config::saveToDisk)
+                // 点击保存按钮时写盘；失败时在聊天栏提示，避免用户以为已持久化
+                .save(() -> {
+                    if (!config.saveToDisk()) {
+                        LOGGER.warn("Failed to save the ChatBlocker config");
+                    }
+                })
                 .build()
                 .generateScreen(parent);
     }

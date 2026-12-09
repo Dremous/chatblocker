@@ -2,8 +2,14 @@
 
 本项目遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
-## 1.1.2+26.1.2
+## 1.1.2+26.1
 
+- Fix: config saves are now atomic (temporary file, then replace); an interrupted save cannot truncate the existing file, and a failed save is logged
+- Fix: offline echo exemption is stricter — short texts (3 characters or fewer) must match at the end of the line, entries expire after 10 seconds, are capped at 32 and are cleared on disconnect
+- Fix: a message with a known sender is judged only by UUID, so another player repeating your sentence is still filtered
+- Fix: echoes from /say, /me, /msg, /tell, /w and /r are recorded, so your own command output is not hidden
+- Fix: keywords are trimmed, limited to 256 characters, de-duplicated case-insensitively, and the config tolerates a UTF-8 BOM
+- Fix: bare /chatblocker prints usage; add/remove report a failed save; list shows whether filtering is enabled
 - Docs: README and the in-mod description are now in English, with plain formatting
 - Icon: the project icon was redrawn from simple geometric shapes
 - Build: the release workflow now only uploads to CurseForge and creates the GitHub Release
