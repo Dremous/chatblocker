@@ -2,6 +2,14 @@
 
 本项目遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 1.1.2+26.3
+
+- Metadata: the project page text and the in-mod description are now in English with plain formatting; the summary is a single sentence describing what the mod does
+- Metadata: project categories are Social only; the inaccurate Optimization tag has been removed
+- Icon: the project icon was redrawn from simple geometric shapes to replace the previous image-model-generated icon (unchanged behaviour, metadata release)
+- Docs: the Modrinth description is tracked in `MODRINTH_DESCRIPTION.md` and used by the publish task
+- Locale: startup and configuration log lines are now in English
+
 ## 1.1.1+26.3
 
 - 修复：配置文件改为「临时文件 + 原子替换」写入，中断或磁盘异常不再截断已有配置；`saveToDisk()` 返回结果，GUI 与命令在保存失败时明确提示

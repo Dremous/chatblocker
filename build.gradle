@@ -122,7 +122,7 @@ modrinth {
 	// 注意：不要开启 failSilently——它会把 401、非法版本号等真实错误一起吞掉，
 	// 结果是 CI 全绿但 Modrinth 上没有该版本。版本重复时应让构建失败并人工判断。
 	// 项目描述从 MODRINTH_DESCRIPTION.md 同步（modrinthSyncBody 任务）。
-	// 该文件被 .gitignore 排除、仅存于本机，CI 中不存在时跳过配置
+	// 该文件随仓库提供（含 CI），本地缺失时跳过配置
 	def descriptionFile = rootProject.file("MODRINTH_DESCRIPTION.md")
 	if (descriptionFile.exists()) {
 		syncBodyFrom = descriptionFile.text

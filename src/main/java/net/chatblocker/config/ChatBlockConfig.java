@@ -167,7 +167,7 @@ public final class ChatBlockConfig {
             ChatBlockConfig loaded = GSON.fromJson(reader, ChatBlockConfig.class);
             // 文件内容为字面 null 时 fromJson 返回 null，视为无效配置
             if (loaded == null) {
-                LOGGER.warn("配置文件内容为空，已忽略：{}", filePath);
+                LOGGER.warn("Config file is empty, ignoring: {}", filePath);
                 return false;
             }
             this.enabled = loaded.enabled;
@@ -176,7 +176,7 @@ public final class ChatBlockConfig {
             return true;
         } catch (IOException | JsonParseException e) {
             // 解析失败时保留当前内存配置，仅记录警告
-            LOGGER.warn("配置文件解析失败，已忽略：{}", filePath, e);
+            LOGGER.warn("Failed to parse config file, ignoring: {}", filePath, e);
             return false;
         }
     }
@@ -210,7 +210,7 @@ public final class ChatBlockConfig {
             temp = null;
             return true;
         } catch (IOException e) {
-            LOGGER.warn("配置写入失败：{}", filePath, e);
+            LOGGER.warn("Failed to write config file: {}", filePath, e);
             return false;
         } finally {
             if (temp != null) {
