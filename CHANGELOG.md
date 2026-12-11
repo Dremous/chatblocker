@@ -2,6 +2,10 @@
 
 本项目遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 1.1.2+26.4
+
+- New: support for Minecraft 26.4 (Fabric API 0.169.3+26.4, YetAnotherConfigLib 3.9.12+26.4, ModMenu 22.0.0)
+
 ## 1.1.2+26.3
 
 - Metadata: the project page text and the in-mod description are now in English with plain formatting; the summary is a single sentence describing what the mod does
