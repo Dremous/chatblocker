@@ -13,10 +13,10 @@ It is useful on servers with a lot of trade spam, advertisements, or other repea
 
 ## Requirements
 
-- Minecraft 1.21.8, Fabric Loader 0.19.3 or newer, Java 21
-- Fabric API 0.136.1+1.21.8 or newer (required)
-- YetAnotherConfigLib 3.8.1 or newer (required)
-- ModMenu 15.0.2 or newer (optional, adds the config button)
+- Minecraft 1.21.11, Fabric Loader 0.20.1 or newer, Java 21
+- Fabric API 0.141.7+1.21.11 or newer (required)
+- YetAnotherConfigLib 3.8.2 or newer (required)
+- ModMenu 17.0.1 or newer (optional, adds the config button)
 
 ## Commands
 

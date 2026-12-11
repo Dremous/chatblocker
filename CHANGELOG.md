@@ -2,6 +2,10 @@
 
 本项目遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 1.1.2+1.21.11
+
+- New: support for Minecraft 1.21.11 (Fabric Loader 0.20.1, Fabric API 0.141.7+1.21.11, YetAnotherConfigLib 3.8.2+1.21.11, ModMenu 17.0.1)
+
 ## 1.1.2+1.21.8
 
 - Fix: config saves are now atomic (temporary file, then replace); an interrupted save cannot truncate the existing file, and a failed save is logged
