@@ -2,7 +2,7 @@
 
 本项目遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
-## 1.1.2+26.1
+## 1.1.2+26.1.2
 
 - Fix: config saves are now atomic (temporary file, then replace); an interrupted save cannot truncate the existing file, and a failed save is logged
 - Fix: offline echo exemption is stricter — short texts (3 characters or fewer) must match at the end of the line, entries expire after 10 seconds, are capped at 32 and are cleared on disconnect
